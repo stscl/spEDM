@@ -49,14 +49,26 @@ pak::pak("stscl/spEDM", dependencies = TRUE)
 
 ## CITATION
 
-Please cite **[spEDM](https://doi.org/10.1080/13658816.2026.2687121)**
-as:
+Please cite **[spEDM](https://doi.org/10.32614/CRAN.package.spEDM)** as:
+
+    Lyu, W., Qin, Y., Zhang, P., Yi, W., Song, Y., Li, X., Dai, S., Yuan, T., Zheng, C., Stein, A., Zhao, W., 2026. Spatially convergent partial cross mapping for identifying direct causal influence in cross-sectional data. Communications Physics. https://doi.org/10.1038/s42005-026-02959-z
 
     Lyu, W., Dai, S., Song, Y., Zhao, W., Yi, W., Xiao, Y., Jia, N., 2026. Measuring causal strengths from spatial cross-sectional data with geographical cross mapping cardinality. International Journal of Geographical Information Science 1–23. https://doi.org/10.1080/13658816.2026.2687121
 
 A BibTeX entry for LaTeX users is:
 
 ``` bib
+@article{lyu2026scpcm, 
+    title = {Spatially convergent partial cross mapping for identifying direct causal influence in cross-sectional data}, 
+    ISSN = {2399-3650}, 
+    DOI = {10.1038/s42005-026-02959-z}, 
+    journal = {Communications Physics}, 
+    publisher = {Springer Science and Business Media LLC}, 
+    author = {Lyu, Wenbo and Qin, Yiming and Zhang, Pengcheng and Yi, Wen and Song, Yongze and Li, Xiao and Dai, Shaoqing and Yuan, Tianyu and Zheng, Chunmiao and Stein, Alfred and Zhao, Wufan}, 
+    year = {2026}, 
+    month = {Nov}
+}
+
 @article{lyu2026gcmc, 
     title = {Measuring causal strengths from spatial cross-sectional data with geographical cross mapping cardinality}, 
     ISSN = {1362-3087}, 
@@ -71,6 +83,12 @@ A BibTeX entry for LaTeX users is:
 ```
 
 ## Reference
+
+Lyu, W., Qin, Y., Zhang, P., Yi, W., Song, Y., Li, X., Dai, S., Yuan,
+T., Zheng, C., Stein, A., Zhao, W., 2026. Spatially convergent partial
+cross mapping for identifying direct causal influence in cross-sectional
+data. Communications Physics.
+<https://doi.org/10.1038/s42005-026-02959-z>.
 
 Lyu, W., Dai, S., Song, Y., Zhao, W., Yi, W., Xiao, Y., Jia, N., 2026.
 Measuring causal strengths from spatial cross-sectional data with

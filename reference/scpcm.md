@@ -194,14 +194,23 @@ A list
 
   whether to examine bidirectional causality
 
+## References
+
+Lyu, W., Qin, Y., Zhang, P., Yi, W., Song, Y., Li, X., Dai, S., Yuan,
+T., Zheng, C., Stein, A., Zhao, W., 2026. Spatially convergent partial
+cross mapping for identifying direct causal influence in cross-sectional
+data. Communications Physics.
+
 ## Examples
 
 ``` r
 columbus = sf::read_sf(system.file("case/columbus.gpkg",package="spEDM"))
 # \donttest{
 g = spEDM::scpcm(columbus,"hoval","crime","inc",libsizes = seq(5,45,5),E = 6)
-#> Computing: [========================================] 100% (done)                         
-#> Computing: [========================================] 100% (done)                         
+#> 
+Computing: [========================================] 100% (done)                         
+#> 
+Computing: [========================================] 100% (done)                         
 g
 #> -------------------------------------- 
 #> ***partial cross mapping prediction*** 

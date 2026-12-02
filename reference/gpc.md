@@ -217,8 +217,10 @@ spEDM::gpc(columbus,"crime","hoval",E = 7,k = 9)
 
 # convergence diagnostics
 g = spEDM::gpc(columbus,"crime","hoval",libsizes = seq(7,49,7),E = 7,k = 9)
-#> Computing: [========================================] 100% (done)                         
-#> Computing: [========================================] 100% (done)                         
+#> 
+Computing: [========================================] 100% (done)                         
+#> 
+Computing: [========================================] 100% (done)                         
 plot(g)
 
 # }

@@ -2,6 +2,11 @@
 
 ## spEDM 1.14
 
+#### enhancements
+
+- Add early access publication details for the scpcm method
+  ([\#1016](https://github.com/stscl/spEDM/issues/1016)).
+
 ## spEDM 1.13
 
 CRAN release: 2026-09-09

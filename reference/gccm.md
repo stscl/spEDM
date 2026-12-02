@@ -191,8 +191,10 @@ Communications 14.
 columbus = sf::read_sf(system.file("case/columbus.gpkg",package="spEDM"))
 # \donttest{
 g = spEDM::gccm(columbus,"hoval","crime",libsizes = seq(5,45,5),E = 6)
-#> Computing: [========================================] 100% (done)                         
-#> Computing: [========================================] 100% (done)                         
+#> 
+Computing: [========================================] 100% (done)                         
+#> 
+Computing: [========================================] 100% (done)                         
 g
 #>   libsizes hoval->crime crime->hoval
 #> 1        5    0.1253050    0.2568469
