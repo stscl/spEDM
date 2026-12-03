@@ -2,7 +2,7 @@
 title: "Spatially Convergent Partial Cross Mapping"
 author: "Wenbo Lyu"
 date: |
-  | Last update: 2026-09-10
+  | Last update: 2026-12-01
   | Last run: `r Sys.Date()`
 output: rmarkdown::html_vignette
 vignette: >
@@ -19,9 +19,50 @@ knitr::opts_chunk$set(
 )
 ```
 
-## Model principles
+## Methodological Background
 
-The methodological details are pending peer review and will be made available thereafter.
+SCPCM builds upon the spatial state-space reconstruction and mutual cross mapping framework of GCCM, extending pairwise causal association analysis to the identification of direct causal influences in multivariate spatial observations.
+
+Let $X=\{x_i\}$ and $Y=\{y_i\}$ denote two spatial cross-sectional variables observed across $n$ spatial units. Following the generalized embedding theory, the shadow manifold of a variable can be reconstructed by incorporating its spatial lag coordinates:
+
+$$
+M_x =
+\begin{bmatrix}
+S_{(\tau)}(x_1) & \cdots & S_{(E\tau)}(x_1)\\
+S_{(\tau)}(x_2) & \cdots & S_{(E\tau)}(x_2)\\
+\vdots & \ddots & \vdots\\
+S_{(\tau)}(x_n) & \cdots & S_{(E\tau)}(x_n)
+\end{bmatrix},
+$$
+
+where $S_{(j\tau)}(x_i)$ denotes the spatial lag value of unit $i$ at lag order $j\tau$, $\tau$ is the spatial lag step, and $E$ is the embedding dimension. The reconstructed manifold represents the local system states through spatial variations across successive neighborhood orders.
+
+Simplex projection is then used to evaluate the predictive information encoded in the reconstructed manifold. For a target spatial unit, its nearest neighbors are identified in the shadow manifold, and their corresponding observations are combined using distance-based weights to obtain the cross-mapping prediction. The prediction skill is quantified by the Pearson correlation between observed and predicted values.
+
+By varying the library size $L$, which determines the number of spatial units used to cross-mapping prediction, the convergence of cross-mapping prediction skill can be examined. An increasing and convergent prediction skill provides evidence that the reconstructed manifold contains information about the mapped variable, forming the basis for identifying causal associations.
+
+Although convergent cross mapping can reveal causal associations between spatial variables, pairwise predictive skill alone cannot distinguish direct causal influences from indirect pathways or spurious associations induced by other variables. For example, if $X$ influences $Z$ both directly and indirectly through $Y$, the shadow manifold of $Z$ may contain information about $X$ through both pathways. Consequently, cross mapping from $M_Z$ to $X$ may reflect their combined predictive information rather than the direct influence alone.
+
+SCPCM addresses this limitation by introducing conditional cross mapping. Specifically, it first obtains the direct cross-mapping prediction of $X$ from $M_Z$, denoted by $\hat{X}^{Z}$. Meanwhile, a conditional prediction is constructed through a two-step projection: $M_Z$ is first projected onto $M_Y$, and the resulting predicted states are subsequently used to predict $X$, yielding $\hat{X}^{\hat{Y}^{Z}}$. This second prediction captures the information about $X$ that can be recovered through the pathway involving $Y$.
+
+The direct predictive information from $Z$ to $X$, after accounting for the indirect pathway through $Y$, is quantified using partial correlation:
+
+$$
+\rho_{Z\mapsto X\mid Y}
+=
+\operatorname{Pcor}
+\left(
+X,\hat{X}^{Z}
+\mid
+\hat{X}^{\hat{Y}^{Z}}
+\right).
+$$
+
+A statistically significant partial correlation indicates that the predictive information from $M_Z$ to $X$ cannot be fully explained by the conditional prediction through $Y$, providing evidence of a direct causal influence from $X$ to $Z$.
+
+For systems involving multiple conditioning variables, SCPCM further incorporates parallel and cumulative conditioning strategies to account for their predictive contributions. Statistical inference additionally accounts for spatial dependence by adjusting the effective sample size, allowing the significance of the identified direct influences to be evaluated under spatial autocorrelation.
+
+Thus, SCPCM extends conventional convergent cross mapping by separating direct causal influences from indirect and potentially spurious predictive associations, providing a framework for direct causal discovery from multivariate spatial cross-sectional data.
 
 ## Usage examples
 
