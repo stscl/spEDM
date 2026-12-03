@@ -78,8 +78,8 @@
                         <h4 data-toc-skip class="author">Wenbo Lyu</h4>
             
             <h4 data-toc-skip class="date"><div class="line-block">Last
-update: 2026-09-10<br>
-Last run: 2026-09-10</div></h4>
+update: 2026-12-01<br>
+Last run: 2026-12-01</div></h4>
       
       <small class="dont-index">Source: <a href="https://github.com/stscl/spEDM/blob/main/vignettes/main6_scpcm.Rmd" class="external-link"><code>vignettes/main6_scpcm.Rmd</code></a></small>
       <div class="d-none name"><code>main6_scpcm.Rmd</code></div>
@@ -88,10 +88,87 @@ Last run: 2026-09-10</div></h4>
     
     
 <div class="section level2">
-<h2 id="model-principles">Model principles<a class="anchor" aria-label="anchor" href="#model-principles"></a>
+<h2 id="methodological-background">Methodological Background<a class="anchor" aria-label="anchor" href="#methodological-background"></a>
 </h2>
-<p>The methodological details are pending peer review and will be made
-available thereafter.</p>
+<p>SCPCM builds upon the spatial state-space reconstruction and mutual
+cross mapping framework of GCCM, extending pairwise causal association
+analysis to the identification of direct causal influences in
+multivariate spatial observations.</p>
+<p>Let <span class="math inline">\(X=\{x_i\}\)</span> and <span class="math inline">\(Y=\{y_i\}\)</span> denote two spatial
+cross-sectional variables observed across <span class="math inline">\(n\)</span> spatial units. Following the
+generalized embedding theory, the shadow manifold of a variable can be
+reconstructed by incorporating its spatial lag coordinates:</p>
+<p><span class="math display">\[
+M_x =
+\begin{bmatrix}
+S_{(\tau)}(x_1) &amp; \cdots &amp; S_{(E\tau)}(x_1)\\
+S_{(\tau)}(x_2) &amp; \cdots &amp; S_{(E\tau)}(x_2)\\
+\vdots &amp; \ddots &amp; \vdots\\
+S_{(\tau)}(x_n) &amp; \cdots &amp; S_{(E\tau)}(x_n)
+\end{bmatrix},
+\]</span></p>
+<p>where <span class="math inline">\(S_{(j\tau)}(x_i)\)</span> denotes
+the spatial lag value of unit <span class="math inline">\(i\)</span> at
+lag order <span class="math inline">\(j\tau\)</span>, <span class="math inline">\(\tau\)</span> is the spatial lag step, and <span class="math inline">\(E\)</span> is the embedding dimension. The
+reconstructed manifold represents the local system states through
+spatial variations across successive neighborhood orders.</p>
+<p>Simplex projection is then used to evaluate the predictive
+information encoded in the reconstructed manifold. For a target spatial
+unit, its nearest neighbors are identified in the shadow manifold, and
+their corresponding observations are combined using distance-based
+weights to obtain the cross-mapping prediction. The prediction skill is
+quantified by the Pearson correlation between observed and predicted
+values.</p>
+<p>By varying the library size <span class="math inline">\(L\)</span>,
+which determines the number of spatial units used to cross-mapping
+prediction, the convergence of cross-mapping prediction skill can be
+examined. An increasing and convergent prediction skill provides
+evidence that the reconstructed manifold contains information about the
+mapped variable, forming the basis for identifying causal
+associations.</p>
+<p>Although convergent cross mapping can reveal causal associations
+between spatial variables, pairwise predictive skill alone cannot
+distinguish direct causal influences from indirect pathways or spurious
+associations induced by other variables. For example, if <span class="math inline">\(X\)</span> influences <span class="math inline">\(Z\)</span> both directly and indirectly through
+<span class="math inline">\(Y\)</span>, the shadow manifold of <span class="math inline">\(Z\)</span> may contain information about <span class="math inline">\(X\)</span> through both pathways. Consequently,
+cross mapping from <span class="math inline">\(M_Z\)</span> to <span class="math inline">\(X\)</span> may reflect their combined predictive
+information rather than the direct influence alone.</p>
+<p>SCPCM addresses this limitation by introducing conditional cross
+mapping. Specifically, it first obtains the direct cross-mapping
+prediction of <span class="math inline">\(X\)</span> from <span class="math inline">\(M_Z\)</span>, denoted by <span class="math inline">\(\hat{X}^{Z}\)</span>. Meanwhile, a conditional
+prediction is constructed through a two-step projection: <span class="math inline">\(M_Z\)</span> is first projected onto <span class="math inline">\(M_Y\)</span>, and the resulting predicted states
+are subsequently used to predict <span class="math inline">\(X\)</span>,
+yielding <span class="math inline">\(\hat{X}^{\hat{Y}^{Z}}\)</span>.
+This second prediction captures the information about <span class="math inline">\(X\)</span> that can be recovered through the
+pathway involving <span class="math inline">\(Y\)</span>.</p>
+<p>The direct predictive information from <span class="math inline">\(Z\)</span> to <span class="math inline">\(X\)</span>, after accounting for the indirect
+pathway through <span class="math inline">\(Y\)</span>, is quantified
+using partial correlation:</p>
+<p><span class="math display">\[
+\rho_{Z\mapsto X\mid Y}
+=
+\operatorname{Pcor}
+\left(
+X,\hat{X}^{Z}
+\mid
+\hat{X}^{\hat{Y}^{Z}}
+\right).
+\]</span></p>
+<p>A statistically significant partial correlation indicates that the
+predictive information from <span class="math inline">\(M_Z\)</span> to
+<span class="math inline">\(X\)</span> cannot be fully explained by the
+conditional prediction through <span class="math inline">\(Y\)</span>,
+providing evidence of a direct causal influence from <span class="math inline">\(X\)</span> to <span class="math inline">\(Z\)</span>.</p>
+<p>For systems involving multiple conditioning variables, SCPCM further
+incorporates parallel and cumulative conditioning strategies to account
+for their predictive contributions. Statistical inference additionally
+accounts for spatial dependence by adjusting the effective sample size,
+allowing the significance of the identified direct influences to be
+evaluated under spatial autocorrelation.</p>
+<p>Thus, SCPCM extends conventional convergent cross mapping by
+separating direct causal influences from indirect and potentially
+spurious predictive associations, providing a framework for direct
+causal discovery from multivariate spatial cross-sectional data.</p>
 </div>
 <div class="section level2">
 <h2 id="usage-examples">Usage examples<a class="anchor" aria-label="anchor" href="#usage-examples"></a>
@@ -113,18 +190,18 @@ dataset:</p>
 <span><span class="co">## Bounding box:  xmin: 5.874907 ymin: 10.78863 xmax: 11.28742 ymax: 14.74245</span></span>
 <span><span class="co">## Projected CRS: Undefined Cartesian SRS with unknown unit</span></span>
 <span><span class="co">## # A tibble: 49 × 7</span></span>
-<span><span class="co">##    hoval   inc  crime  open plumb discbd                        geom</span></span>
-<span><span class="co">##    &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;                   &lt;POLYGON&gt;</span></span>
-<span><span class="co">##  1  80.5 19.5  15.7   2.85  0.217   5.03 ((8.624129 14.23698, 8.559…</span></span>
-<span><span class="co">##  2  44.6 21.2  18.8   5.30  0.321   4.27 ((8.25279 14.23694, 8.2827…</span></span>
-<span><span class="co">##  3  26.4 16.0  30.6   4.53  0.374   3.89 ((8.653305 14.00809, 8.818…</span></span>
-<span><span class="co">##  4  33.2  4.48 32.4   0.394 1.19    3.7  ((8.459499 13.82035, 8.473…</span></span>
-<span><span class="co">##  5  23.2 11.3  50.7   0.406 0.625   2.83 ((8.685274 13.63952, 8.677…</span></span>
-<span><span class="co">##  6  28.8 16.0  26.1   0.563 0.254   3.78 ((9.401384 13.5504, 9.4344…</span></span>
-<span><span class="co">##  7  75    8.44  0.178 0     2.40    2.74 ((8.037741 13.60752, 8.062…</span></span>
-<span><span class="co">##  8  37.1 11.3  38.4   3.48  2.74    2.89 ((8.247527 13.58651, 8.279…</span></span>
-<span><span class="co">##  9  52.6 17.6  30.5   0.527 0.891   3.17 ((9.333297 13.27242, 9.671…</span></span>
-<span><span class="co">## 10  96.4 13.6  34.0   1.55  0.558   4.33 ((10.08251 13.03377, 10.09…</span></span>
+<span><span class="co">##    hoval   inc  crime  open plumb discbd                             geom</span></span>
+<span><span class="co">##    &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;                        &lt;POLYGON&gt;</span></span>
+<span><span class="co">##  1  80.5 19.5  15.7   2.85  0.217   5.03 ((8.624129 14.23698, 8.5597 14.…</span></span>
+<span><span class="co">##  2  44.6 21.2  18.8   5.30  0.321   4.27 ((8.25279 14.23694, 8.282758 14…</span></span>
+<span><span class="co">##  3  26.4 16.0  30.6   4.53  0.374   3.89 ((8.653305 14.00809, 8.81814 14…</span></span>
+<span><span class="co">##  4  33.2  4.48 32.4   0.394 1.19    3.7  ((8.459499 13.82035, 8.473408 1…</span></span>
+<span><span class="co">##  5  23.2 11.3  50.7   0.406 0.625   2.83 ((8.685274 13.63952, 8.677577 1…</span></span>
+<span><span class="co">##  6  28.8 16.0  26.1   0.563 0.254   3.78 ((9.401384 13.5504, 9.434411 13…</span></span>
+<span><span class="co">##  7  75    8.44  0.178 0     2.40    2.74 ((8.037741 13.60752, 8.062716 1…</span></span>
+<span><span class="co">##  8  37.1 11.3  38.4   3.48  2.74    2.89 ((8.247527 13.58651, 8.2795 13.…</span></span>
+<span><span class="co">##  9  52.6 17.6  30.5   0.527 0.891   3.17 ((9.333297 13.27242, 9.671007 1…</span></span>
+<span><span class="co">## 10  96.4 13.6  34.0   1.55  0.558   4.33 ((10.08251 13.03377, 10.0925 13…</span></span>
 <span><span class="co">## # ℹ 39 more rows</span></span></code></pre></div>
 <p>We demonstrate how spatial vector data can be used in SCPCM analysis
 through a causal example examining the influences of the level of

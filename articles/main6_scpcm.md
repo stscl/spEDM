@@ -1,9 +1,83 @@
 # Spatially Convergent Partial Cross Mapping
 
-## Model principles
+## Methodological Background
 
-The methodological details are pending peer review and will be made
-available thereafter.
+SCPCM builds upon the spatial state-space reconstruction and mutual
+cross mapping framework of GCCM, extending pairwise causal association
+analysis to the identification of direct causal influences in
+multivariate spatial observations.
+
+Let \\X=\\x_i\\\\ and \\Y=\\y_i\\\\ denote two spatial cross-sectional
+variables observed across \\n\\ spatial units. Following the generalized
+embedding theory, the shadow manifold of a variable can be reconstructed
+by incorporating its spatial lag coordinates:
+
+\\ M_x = \begin{bmatrix} S\_{(\tau)}(x_1) & \cdots & S\_{(E\tau)}(x_1)\\
+S\_{(\tau)}(x_2) & \cdots & S\_{(E\tau)}(x_2)\\ \vdots & \ddots &
+\vdots\\ S\_{(\tau)}(x_n) & \cdots & S\_{(E\tau)}(x_n) \end{bmatrix}, \\
+
+where \\S\_{(j\tau)}(x_i)\\ denotes the spatial lag value of unit \\i\\
+at lag order \\j\tau\\, \\\tau\\ is the spatial lag step, and \\E\\ is
+the embedding dimension. The reconstructed manifold represents the local
+system states through spatial variations across successive neighborhood
+orders.
+
+Simplex projection is then used to evaluate the predictive information
+encoded in the reconstructed manifold. For a target spatial unit, its
+nearest neighbors are identified in the shadow manifold, and their
+corresponding observations are combined using distance-based weights to
+obtain the cross-mapping prediction. The prediction skill is quantified
+by the Pearson correlation between observed and predicted values.
+
+By varying the library size \\L\\, which determines the number of
+spatial units used to cross-mapping prediction, the convergence of
+cross-mapping prediction skill can be examined. An increasing and
+convergent prediction skill provides evidence that the reconstructed
+manifold contains information about the mapped variable, forming the
+basis for identifying causal associations.
+
+Although convergent cross mapping can reveal causal associations between
+spatial variables, pairwise predictive skill alone cannot distinguish
+direct causal influences from indirect pathways or spurious associations
+induced by other variables. For example, if \\X\\ influences \\Z\\ both
+directly and indirectly through \\Y\\, the shadow manifold of \\Z\\ may
+contain information about \\X\\ through both pathways. Consequently,
+cross mapping from \\M_Z\\ to \\X\\ may reflect their combined
+predictive information rather than the direct influence alone.
+
+SCPCM addresses this limitation by introducing conditional cross
+mapping. Specifically, it first obtains the direct cross-mapping
+prediction of \\X\\ from \\M_Z\\, denoted by \\\hat{X}^{Z}\\. Meanwhile,
+a conditional prediction is constructed through a two-step projection:
+\\M_Z\\ is first projected onto \\M_Y\\, and the resulting predicted
+states are subsequently used to predict \\X\\, yielding
+\\\hat{X}^{\hat{Y}^{Z}}\\. This second prediction captures the
+information about \\X\\ that can be recovered through the pathway
+involving \\Y\\.
+
+The direct predictive information from \\Z\\ to \\X\\, after accounting
+for the indirect pathway through \\Y\\, is quantified using partial
+correlation:
+
+\\ \rho\_{Z\mapsto X\mid Y} = \operatorname{Pcor} \left( X,\hat{X}^{Z}
+\mid \hat{X}^{\hat{Y}^{Z}} \right). \\
+
+A statistically significant partial correlation indicates that the
+predictive information from \\M_Z\\ to \\X\\ cannot be fully explained
+by the conditional prediction through \\Y\\, providing evidence of a
+direct causal influence from \\X\\ to \\Z\\.
+
+For systems involving multiple conditioning variables, SCPCM further
+incorporates parallel and cumulative conditioning strategies to account
+for their predictive contributions. Statistical inference additionally
+accounts for spatial dependence by adjusting the effective sample size,
+allowing the significance of the identified direct influences to be
+evaluated under spatial autocorrelation.
+
+Thus, SCPCM extends conventional convergent cross mapping by separating
+direct causal influences from indirect and potentially spurious
+predictive associations, providing a framework for direct causal
+discovery from multivariate spatial cross-sectional data.
 
 ## Usage examples
 
@@ -24,18 +98,18 @@ columbus
 ## Bounding box:  xmin: 5.874907 ymin: 10.78863 xmax: 11.28742 ymax: 14.74245
 ## Projected CRS: Undefined Cartesian SRS with unknown unit
 ## # A tibble: 49 × 7
-##    hoval   inc  crime  open plumb discbd                        geom
-##    <dbl> <dbl>  <dbl> <dbl> <dbl>  <dbl>                   <POLYGON>
-##  1  80.5 19.5  15.7   2.85  0.217   5.03 ((8.624129 14.23698, 8.559…
-##  2  44.6 21.2  18.8   5.30  0.321   4.27 ((8.25279 14.23694, 8.2827…
-##  3  26.4 16.0  30.6   4.53  0.374   3.89 ((8.653305 14.00809, 8.818…
-##  4  33.2  4.48 32.4   0.394 1.19    3.7  ((8.459499 13.82035, 8.473…
-##  5  23.2 11.3  50.7   0.406 0.625   2.83 ((8.685274 13.63952, 8.677…
-##  6  28.8 16.0  26.1   0.563 0.254   3.78 ((9.401384 13.5504, 9.4344…
-##  7  75    8.44  0.178 0     2.40    2.74 ((8.037741 13.60752, 8.062…
-##  8  37.1 11.3  38.4   3.48  2.74    2.89 ((8.247527 13.58651, 8.279…
-##  9  52.6 17.6  30.5   0.527 0.891   3.17 ((9.333297 13.27242, 9.671…
-## 10  96.4 13.6  34.0   1.55  0.558   4.33 ((10.08251 13.03377, 10.09…
+##    hoval   inc  crime  open plumb discbd                             geom
+##    <dbl> <dbl>  <dbl> <dbl> <dbl>  <dbl>                        <POLYGON>
+##  1  80.5 19.5  15.7   2.85  0.217   5.03 ((8.624129 14.23698, 8.5597 14.…
+##  2  44.6 21.2  18.8   5.30  0.321   4.27 ((8.25279 14.23694, 8.282758 14…
+##  3  26.4 16.0  30.6   4.53  0.374   3.89 ((8.653305 14.00809, 8.81814 14…
+##  4  33.2  4.48 32.4   0.394 1.19    3.7  ((8.459499 13.82035, 8.473408 1…
+##  5  23.2 11.3  50.7   0.406 0.625   2.83 ((8.685274 13.63952, 8.677577 1…
+##  6  28.8 16.0  26.1   0.563 0.254   3.78 ((9.401384 13.5504, 9.434411 13…
+##  7  75    8.44  0.178 0     2.40    2.74 ((8.037741 13.60752, 8.062716 1…
+##  8  37.1 11.3  38.4   3.48  2.74    2.89 ((8.247527 13.58651, 8.2795 13.…
+##  9  52.6 17.6  30.5   0.527 0.891   3.17 ((9.333297 13.27242, 9.671007 1…
+## 10  96.4 13.6  34.0   1.55  0.558   4.33 ((10.08251 13.03377, 10.0925 13…
 ## # ℹ 39 more rows
 ```
 
