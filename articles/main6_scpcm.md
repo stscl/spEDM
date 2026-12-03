@@ -74,11 +74,6 @@ accounts for spatial dependence by adjusting the effective sample size,
 allowing the significance of the identified direct influences to be
 evaluated under spatial autocorrelation.
 
-Thus, SCPCM extends conventional convergent cross mapping by separating
-direct causal influences from indirect and potentially spurious
-predictive associations, providing a framework for direct causal
-discovery from multivariate spatial cross-sectional data.
-
 ## Usage examples
 
 ### Example of spatial vector data
