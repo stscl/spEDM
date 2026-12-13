@@ -2,7 +2,7 @@
 title: "Spatially Convergent Partial Cross Mapping"
 author: "Wenbo Lyu"
 date: |
-  | Last update: 2026-12-01
+  | Last update: 2026-12-10
   | Last run: `r Sys.Date()`
 output: rmarkdown::html_vignette
 vignette: >
@@ -60,7 +60,9 @@ $$
 
 A statistically significant partial correlation indicates that the predictive information from $M_Z$ to $X$ cannot be fully explained by the conditional prediction through $Y$, providing evidence of a direct causal influence from $X$ to $Z$.
 
-For systems involving multiple conditioning variables, SCPCM further incorporates parallel and cumulative conditioning strategies to account for their predictive contributions. Statistical inference additionally accounts for spatial dependence by adjusting the effective sample size, allowing the significance of the identified direct influences to be evaluated under spatial autocorrelation.
+For systems involving multiple conditioning variables, SCPCM further incorporates parallel and cumulative conditioning strategies to account for their predictive contributions. Statistical inference additionally accounts for spatial dependence by adjusting the effective sample size, allowing the significance of the identified causal influences to be evaluated under spatial autocorrelation.
+
+> **Note:** Currently, the results of the `scpcm` function in the `spEDM` package do not incorporate the effective sample size adjustment. Users requiring these adjusted results may refer to [this utility script](https://github.com/SpatLyu/SCPCM/blob/main/Utility%20scripts/xmap.r) to calculate the modified p-values. We plan to refactor the function in future releases to natively support the computation of results with effective sample size correction.
 
 ## Usage examples
 
