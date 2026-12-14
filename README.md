@@ -75,6 +75,8 @@ A BibTeX entry for LaTeX users is:
 
 ## Reference
 
+Lyu, W., Qin, Y., Zhang, P., Yi, W., Song, Y., Li, X., Dai, S., Yuan, T., Zheng, C., Stein, A., Zhao, W., 2026. Spatially convergent partial cross mapping for identifying direct causal influence in cross-sectional data. Communications Physics. [https://doi.org/10.1038/s42005-026-02959-z][1].
+
 Lyu, W., Dai, S., Song, Y., Zhao, W., Yi, W., Xiao, Y., Jia, N., 2026. Measuring causal strengths from spatial cross-sectional data with geographical cross mapping cardinality. International Journal of Geographical Information Science 1–23. [https://doi.org/10.1080/13658816.2026.2687121][2].
 
 Lyu, W., Lei, Y., Yi, W., Song, Y., Li, X., Dai, S., Qin, Y., Zhao, W., 2026. Causal discovery in urban data with temporal empirical dynamic modeling: The R package tEDM. Computers, Environment and Urban Systems 127, 102435. [https://doi.org/10.1016/j.compenvurbsys.2026.102435][3].
@@ -87,6 +89,7 @@ Sugihara, G., May, R., Ye, H., Hsieh, C., Deyle, E., Fogarty, M., Munch, S., 201
 
 &nbsp; 
 
+[1]: https://doi.org/10.1038/s42005-026-02959-z
 [2]: https://doi.org/10.1080/13658816.2026.2687121
 [3]: https://doi.org/10.1016/j.compenvurbsys.2026.102435
 [4]: https://doi.org/10.1038/s41467-023-41619-6
