@@ -133,3 +133,6 @@ g
 plot(g,ylimits = c(-0.1,0.4),ybreaks = seq(-0.1,0.4,0.1))
 }
 }
+\references{
+Lyu, W., Qin, Y., Zhang, P., Yi, W., Song, Y., Li, X., Dai, S., Yuan, T., Zheng, C., Stein, A., Zhao, W., 2026. Spatially convergent partial cross mapping for identifying direct causal influence in cross-sectional data. Communications Physics.
+}
