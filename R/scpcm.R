@@ -87,6 +87,8 @@
 #' @export
 #' @name scpcm
 #' @aliases scpcm,sf-method
+#' @references
+#' Lyu, W., Qin, Y., Zhang, P., Yi, W., Song, Y., Li, X., Dai, S., Yuan, T., Zheng, C., Stein, A., Zhao, W., 2026. Spatially convergent partial cross mapping for identifying direct causal influence in cross-sectional data. Communications Physics.
 #'
 #' @examples
 #' columbus = sf::read_sf(system.file("case/columbus.gpkg",package="spEDM"))
