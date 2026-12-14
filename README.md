@@ -51,7 +51,7 @@ pak::pak("stscl/spEDM", dependencies = TRUE)
 
 ## CITATION
 
-Please cite **[spEDM][2]** as:
+Please cite **[spEDM][https://doi.org/10.32614/CRAN.package.spEDM]** as:
 
 ```
 Lyu, W., Dai, S., Song, Y., Zhao, W., Yi, W., Xiao, Y., Jia, N., 2026. Measuring causal strengths from spatial cross-sectional data with geographical cross mapping cardinality. International Journal of Geographical Information Science 1–23. https://doi.org/10.1080/13658816.2026.2687121
