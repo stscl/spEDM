@@ -4,7 +4,6 @@
 
 * Add early access publication details for the scpcm method (#1016).
 
-
 # spEDM 1.13
 
 ### enhancements
