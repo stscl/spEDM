@@ -2,6 +2,20 @@ citHeader("To cite package spEDM in publications, please use:")
 
 bibentry(
   bibtype      = "Article",
+  title        = "Spatially convergent partial cross mapping for identifying direct causal influence in cross-sectional data",
+  author       = "Lyu, Wenbo and Qin, Yiming and Zhang, Pengcheng and Yi, Wen and Song, Yongze and Li, Xiao and Dai, Shaoqing and Yuan, Tianyu and Zheng, Chunmiao and Stein, Alfred and Zhao, Wufan",
+  journal      = "Communications Physics",
+  year         = "2026",
+  doi          = "10.1038/s42005-026-02959-z",
+  textVersion  =
+  paste("Lyu, W., Qin, Y., Zhang, P., Yi, W., Song, Y., Li, X., Dai, S., Yuan, T., Zheng, C., Stein, A., Zhao, W., 2026.",
+        "Spatially convergent partial cross mapping for identifying direct causal influence in cross-sectional data.",
+        "Communications Physics.",
+        "https://doi.org/10.1038/s42005-026-02959-z")
+)
+
+bibentry(
+  bibtype      = "Article",
   title        = "Measuring causal strengths from spatial cross-sectional data with geographical cross mapping cardinality",
   author       = "Wenbo Lyu and Shaoqing Dai and Yongze Song and Wufan Zhao and Wen Yi and Yumiao Xiao and Nan Jia",
   journal      = "International Journal of Geographical Information Science",
