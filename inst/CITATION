@@ -3,7 +3,7 @@ citHeader("To cite package spEDM in publications, please use:")
 bibentry(
   bibtype      = "Article",
   title        = "Spatially convergent partial cross mapping for identifying direct causal influence in cross-sectional data",
-  author       = "Lyu, Wenbo and Qin, Yiming and Zhang, Pengcheng and Yi, Wen and Song, Yongze and Li, Xiao and Dai, Shaoqing and Yuan, Tianyu and Zheng, Chunmiao and Stein, Alfred and Zhao, Wufan",
+  author       = "Wenbo Lyu and Yiming Qin and Pengcheng Zhang and Wen Yi and Yongze Song and Xiao Li and Shaoqing Dai and Tianyu Yuan and Chunmiao Zheng and Alfred Stein and Wufan Zhao",
   journal      = "Communications Physics",
   year         = "2026",
   doi          = "10.1038/s42005-026-02959-z",
