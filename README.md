@@ -52,7 +52,7 @@ pak::pak("stscl/spEDM", dependencies = TRUE)
 
 ## CITATION
 
-Please cite **[spEDM][https://doi.org/10.32614/CRAN.package.spEDM]** as:
+Please cite **[spEDM](https://doi.org/10.32614/CRAN.package.spEDM)** as:
 
 ```
 Lyu, W., Qin, Y., Zhang, P., Yi, W., Song, Y., Li, X., Dai, S., Yuan, T., Zheng, C., Stein, A., Zhao, W., 2026. Spatially convergent partial cross mapping for identifying direct causal influence in cross-sectional data. Communications Physics. https://doi.org/10.1038/s42005-026-02959-z
