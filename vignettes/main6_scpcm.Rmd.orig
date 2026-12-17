@@ -23,8 +23,6 @@ knitr::opts_chunk$set(
 
 SCPCM builds upon the spatial state-space reconstruction and mutual cross mapping framework of GCCM, extending pairwise causal association analysis to the identification of direct causal influences in multivariate spatial observations.
 
-### Spatial state-space reconstruction and cross mapping
-
 Let $X=\{x_i\}$ and $Y=\{y_i\}$ denote two spatial cross-sectional variables observed across $n$ spatial units. Following the generalized embedding theory, the shadow manifold of a variable can be reconstructed by incorporating its spatial lag coordinates:
 
 $$
