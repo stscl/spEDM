@@ -60,7 +60,7 @@ X,\hat{X}^{Z}
 \right).
 $$
 
-A statistically significant partial correlation indicates that the predictive information from \(M_Z\) to \(X\) cannot be fully explained by the conditional prediction through \(Y\), providing evidence of a direct causal influence from \(X\) to \(Z\).
+A statistically significant partial correlation indicates that the predictive information from $M_Z$ to $X$ cannot be fully explained by the conditional prediction through $Y$, providing evidence of a direct causal influence from $X$ to $Z$.
 
 For systems involving multiple conditioning variables, SCPCM further incorporates parallel and cumulative conditioning strategies to account for their predictive contributions. Statistical inference additionally accounts for spatial dependence by adjusting the effective sample size, allowing the significance of the identified direct influences to be evaluated under spatial autocorrelation.
 
