@@ -2,7 +2,7 @@
 title: "Spatially Convergent Partial Cross Mapping"
 author: "Wenbo Lyu"
 date: |
-  | Last update: 2026-09-10
+  | Last update: 2026-12-01
   | Last run: `r Sys.Date()`
 output: rmarkdown::html_vignette
 vignette: >
