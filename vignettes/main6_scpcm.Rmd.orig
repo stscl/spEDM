@@ -35,7 +35,7 @@ S_{(\tau)}(x_n) & \cdots & S_{(E\tau)}(x_n)
 \end{bmatrix},
 $$
 
-where $S_{(j\tau)}(x_i)\$ denotes the spatial lag value of unit $i$ at lag order $j\tau$, $\tau$ is the spatial lag step, and $E$ is the embedding dimension. The reconstructed manifold represents the local system states through spatial variations across successive neighborhood orders.
+where $S_{(j\tau)}(x_i)$ denotes the spatial lag value of unit $i$ at lag order $j\tau$, $\tau$ is the spatial lag step, and $E$ is the embedding dimension. The reconstructed manifold represents the local system states through spatial variations across successive neighborhood orders.
 
 Simplex projection is then used to evaluate the predictive information encoded in the reconstructed manifold. For a target spatial unit, its nearest neighbors are identified in the shadow manifold, and their corresponding observations are combined using distance-based weights to obtain the cross-mapping prediction. The prediction skill is quantified by the Pearson correlation between observed and predicted values.
 
