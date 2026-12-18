@@ -3,7 +3,7 @@ title: "Geographical Convergent Cross Mapping"
 author: "Wenbo Lyu"
 date: |
   | Last update: 2026-09-10
-  | Last run: 2026-09-10
+  | Last run: 2026-12-01
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{3. Geographical Convergent Cross Mapping}
