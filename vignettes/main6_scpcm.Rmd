@@ -2,8 +2,8 @@
 title: "Spatially Convergent Partial Cross Mapping"
 author: "Wenbo Lyu"
 date: |
-  | Last update: 2026-12-01
-  | Last run: 2026-12-01
+  | Last update: 2026-12-10
+  | Last run: 2026-12-10
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{6. Spatially Convergent Partial Cross Mapping}
