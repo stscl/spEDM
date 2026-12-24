@@ -232,8 +232,8 @@ system data with geographical convergent cross mapping. Nature
 Communications 14. <https://doi.org/10.1038/s41467-023-41619-6>
 
 Zhang, Z., Wang, J., 2025. A model to identify causality for geographic
-patterns. International Journal of Geographical Information Science
-1–21. <https://doi.org/10.1080/13658816.2025.2581207>
+patterns. International Journal of Geographical Information Science 40,
+1972–1992. <https://doi.org/10.1080/13658816.2025.2581207>
 
 Lyu, W., Lei, Y., Yi, W., Song, Y., Li, X., Dai, S., Qin, Y., Zhao, W.,
 2026. Causal discovery in urban data with temporal empirical dynamic
