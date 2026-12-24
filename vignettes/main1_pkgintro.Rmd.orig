@@ -2,7 +2,7 @@
 title: "Introduction to the spEDM package"
 author: "Wenbo Lyu"
 date: |
-  | Last update: 2026-12-01
+  | Last update: 2026-12-25
   | Last run: `r Sys.Date()`
 output: rmarkdown::html_vignette
 vignette: >
@@ -97,11 +97,11 @@ Users can refer to several additional vignettes for more detailed examples of us
 |---------------------|---------------------|
 | State Space Reconstruction | [SSR](https://stscl.github.io/spEDM/articles/main2_ssr.html) |
 | Geographical Convergent Cross Mapping | [GCCM](https://stscl.github.io/spEDM/articles/main3_gccm.html) |
-| Geographical Pattern Causality |[GPC](https://stscl.github.io/spEDM/articles/main4_gpc.html) |
+| Geographical Pattern Causality | [GPC](https://stscl.github.io/spEDM/articles/main4_gpc.html) |
 | Geographical Cross Mapping Cardinality | [GCMC](https://stscl.github.io/spEDM/articles/main5_gcmc.html) |
-| Spatially Convergent Partial Cross Mapping |[SCPCM](https://stscl.github.io/spEDM/articles/main6_scpcm.html) |
+| Spatially Convergent Partial Cross Mapping | [SCPCM](https://stscl.github.io/spEDM/articles/main6_scpcm.html) |
 | Spatial Logistic Map | [SLM](https://stscl.github.io/spEDM/articles/si1_slm.html) |
-| Spatial Causality Test |[SCT](https://stscl.github.io/spEDM/articles/si2_sct.html) |
+| Spatial Causality Test | [SCT](https://stscl.github.io/spEDM/articles/si2_sct.html) |
 
 In addition to the spatial extensions provided by *spEDM*, several other R packages support Empirical Dynamic Modeling (EDM) for **time series data**:
 
@@ -122,7 +122,7 @@ Herrera, M., Mur, J., Ruiz, M., 2016. Detecting causal relationships between spa
 
 Gao, B., Yang, J., Chen, Z., Sugihara, G., Li, M., Stein, A., Kwan, M.-P., Wang, J., 2023. Causal inference from cross-sectional earth system data with geographical convergent cross mapping. Nature Communications 14. https://doi.org/10.1038/s41467-023-41619-6
 
-Zhang, Z., Wang, J., 2025. A model to identify causality for geographic patterns. International Journal of Geographical Information Science 1–21. https://doi.org/10.1080/13658816.2025.2581207
+Zhang, Z., Wang, J., 2025. A model to identify causality for geographic patterns. International Journal of Geographical Information Science 40, 1972–1992. https://doi.org/10.1080/13658816.2025.2581207
 
 Lyu, W., Lei, Y., Yi, W., Song, Y., Li, X., Dai, S., Qin, Y., Zhao, W., 2026. Causal discovery in urban data with temporal empirical dynamic modeling: The R package tEDM. Computers, Environment and Urban Systems 127, 102435. https://doi.org/10.1016/j.compenvurbsys.2026.102435
 

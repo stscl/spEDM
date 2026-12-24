@@ -135,5 +135,5 @@ plot(g)
 }
 }
 \references{
-Zhang, Z., Wang, J., 2025. A model to identify causality for geographic patterns. International Journal of Geographical Information Science 1–21.
+Zhang, Z., Wang, J., 2025. A model to identify causality for geographic patterns. International Journal of Geographical Information Science 40, 1972–1992.
 }
